@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-4xl mx-auto px-4 py-8">
+    
+    <div class="flex justify-between items-center mb-6 no-print">
+        <a href="{{ url_for('aluno_dashboard') }}" class="text-sm font-medium text-slate-600 hover:text-slate-900">← Voltar ao Painel</a>
+        <button onclick="window.print()" class="bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-sm transition cursor-pointer">
+            Imprimir / Salvar em PDF
+        </button>
+    </div>
+
+    <!-- Moldura do Certificado -->
+    <div class="bg-white border-8 border-double border-teal-700/30 rounded-3xl p-10 sm:p-16 shadow-xl relative overflow-hidden text-center">
+        
+        <div class="w-16 h-16 rounded-2xl bg-teal-600 text-white flex items-center justify-center mx-auto mb-6">
+            <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
+        </div>
+
+        <p class="text-xs font-bold uppercase tracking-[0.25em] text-teal-600 mb-2">Prefeitura Municipal da Serra • Secretaria de Saúde</p>
+        <h1 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight mb-8">CERTIFICADO DE CONCLUSÃO</h1>
+
+        <p class="text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
+            Certificamos para os devidos fins que o(a) profissional da área de <strong>{{ user['especialidade'] }}</strong>
+        </p>
+
+        <h2 class="text-2xl sm:text-3xl font-bold text-teal-800 my-4 border-b-2 border-slate-200 inline-block px-8 pb-2">
+            {{ user['nome'] }}
+        </h2>
+
+        <p class="text-sm text-slate-500 mb-6">Registro / Documento: <strong>{{ user['cpf_coren'] }}</strong></p>
+
+        <p class="text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
+            concluiu com êxito o <strong>Questionário de Estudos de Caso — {{ user['especialidade'] }}</strong>, atingindo aproveitamento de 
+            <strong class="text-slate-900">{{ user['melhor_nota'] }}%</strong>, demonstrando domínio dos protocolos assistenciais e segurança do paciente.
+        </p>
+
+        <div class="mt-12 pt-8 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+            <div class="text-left">
+                <p>Data de Emissão: <strong>{{ user['data_aprovacao'] }}</strong></p>
+                <p class="mt-1">Código de Autenticidade: <span class="font-mono font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded">{{ user['codigo_certificado'] }}</span></p>
+            </div>
+            <div class="text-center">
+                <div class="w-48 border-b border-slate-400 mb-1"></div>
+                <p class="font-semibold text-slate-700">Secretaria Municipal de Saúde</p>
+                <p>Prefeitura Municipal da Serra</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

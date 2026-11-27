@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-4xl mx-auto px-4 py-10">
+    
+    <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-8">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-slate-100">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-teal-600 bg-teal-50 px-3 py-1 rounded-full">{{ user['especialidade'] }}</span>
+                <h1 class="text-2xl font-bold text-slate-900 mt-3">{{ user['nome'] }}</h1>
+                <p class="text-sm text-slate-500">Registro / Documento: {{ user['cpf_coren'] }}</p>
+            </div>
+            
+            {% if user['aprovado'] == 1 %}
+            <a href="{{ url_for('certificado') }}" class="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-6 py-3.5 rounded-2xl shadow-lg shadow-emerald-600/20 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                Emitir Certificado Oficial
+            </a>
+            {% endif %}
+        </div>
+
+        <!-- Métricas do Candidato -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 my-8">
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                <span class="text-xs text-slate-500 block">Melhor Nota</span>
+                <span class="text-2xl font-bold text-slate-900">{{ user['melhor_nota'] }}%</span>
+                <span class="text-[11px] text-slate-400">Mínimo exigido: 80%</span>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                <span class="text-xs text-slate-500 block">Último Resultado</span>
+                <span class="text-lg font-bold text-emerald-600">{{ user['acertos_ultima'] }} acertos</span>
+                <span class="text-xs text-rose-500 block">{{ user['erros_ultima'] }} erros</span>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                <span class="text-xs text-slate-500 block">Tentativas Usadas</span>
+                <span class="text-2xl font-bold text-slate-900">{{ user['tentativas_usadas'] }} <span class="text-sm font-normal text-slate-400">/ {{ user['limite_tentativas'] }}</span></span>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                <span class="text-xs text-slate-500 block">Restantes</span>
+                <span class="text-2xl font-bold {% if tentativas_restantes > 0 %}text-teal-600{% else %}text-rose-600{% endif %}">
+                    {{ tentativas_restantes if tentativas_restantes > 0 else 0 }}
+                </span>
+            </div>
+        </div>
+
+        <!-- Área de Ação -->
+        {% if bloqueado %}
+            <div class="bg-rose-50 border border-rose-200 rounded-2xl p-6 text-center">
+                <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-3">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                </div>
+                <h3 class="text-lg font-bold text-rose-900">Limite de Tentativas Atingido</h3>
+                <p class="text-sm text-rose-700 max-w-md mx-auto mt-1">
+                    Você utilizou suas {{ user['limite_tentativas'] }} tentativas disponíveis sem atingir a nota mínima de 80%. 
+                    <strong>Solicite autorização ao Administrador</strong> para liberar novas tentativas.
+                </p>
+            </div>
+        {% else %}
+            <div class="bg-teal-50/60 border border-teal-100 rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div>
+                    <h3 class="font-bold text-slate-900">Questionário Estudos de Caso — {{ user['especialidade'] }} ({{ total_questoes if total_questoes < 30 else 30 }} Casos)</h3>
+                    <p class="text-sm text-slate-600 mt-0.5">Acerte pelo menos <strong>80% dos critérios</strong> para validar seus conhecimentos e gerar seu certificado.</p>
+                </div>
+                <a href="{{ url_for('realizar_prova') }}" class="w-full sm:w-auto text-center bg-teal-600 hover:bg-teal-700 text-white font-semibold px-7 py-3.5 rounded-xl shadow-md shadow-teal-600/20 transition whitespace-nowrap">
+                    Iniciar Questionário
+                </a>
+            </div>
+        {% endif %}
+
+    </div>
+</div>
+{% endblock %}
